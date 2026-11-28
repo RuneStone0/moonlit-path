@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="s9e7Gog2oypxBnz0wjvlh0XTfwrBHTY5Z9mvR_SehnMoCi4voGE7AiW0ByDHA9lcwaY6npVT2YW3DbzkpYfdsQ" />
+<meta name="csrf-token" content="FS5DyTf0YM67ebIlIxNrRkX8_sdVhok-UugLHMh4IOEsv7q8nJS7EdnKHc93V0iflHjlTArsJwC4_QFfKkFvMQ" />
 <title>16513 Moonlit Path, Manor TX | Whisper Valley</title>
 <meta name="description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta name="twitter:image" content="https://runestone0.github.io/moonlit-path/og.png">
 <link rel="stylesheet" href="assets/tailwind-79932519.css" />
-<link rel="stylesheet" href="assets/listing-3665a7ec.css" />
+<link rel="stylesheet" href="assets/listing-123bf41b.css" />
 </head>
 <body>
 
@@ -716,7 +716,7 @@
 </div>
 
         <div class="cost-assume">
-          Tax 2.05% of value · insurance 0.6% · HOA none
+          Tax 2.05% of value · insurance 0.6% · HOA to confirm
         </div>
       </div>
 
@@ -745,6 +745,10 @@
   <span>Power here, the owner&#39;s figure, EV included</span>
   <b class="font-serif text-[19px] font-normal text-ivory max-[640px]:text-[16.5px]" id="c-pow-here">–</b>
 </div>
+          <div class="flex items-baseline justify-between gap-3.5 py-[11px] border-b border-[rgba(200,166,100,0.14)] text-[16px] text-ivory/[0.72] max-[640px]:py-[9px] max-[640px]:text-[14.5px] max-[640px]:leading-[1.4]">
+  <span>HOA dues</span>
+  <b class="font-serif text-[19px] font-normal text-ivory max-[640px]:text-[16.5px]" id="c-hoa">–</b>
+</div>
           <div class="flex items-baseline justify-between gap-3.5 mt-2 border-t border-[rgba(200,166,100,0.4)] pt-[14px] pb-[11px] text-[12.5px] uppercase tracking-[.12em] text-ivory/[0.72] max-[640px]:pt-[11px] max-[640px]:pb-[9px] max-[640px]:text-[11.5px] max-[640px]:leading-[1.4]">
   <span>All in, grid power</span>
   <b class="font-serif text-[31px] font-normal text-ivory max-[640px]:text-[26px]" id="c-total-grid">–</b>
@@ -762,7 +766,7 @@
       Power uses Bluebonnet Electric's published components (0.058936 wholesale, 0.004 PCRF, 0.033047 delivery, 22.50 monthly)
       and an unsourced monthly community geothermal fee, amount to confirm from the HOA statement. Water and sewer use City of Manor's published
       rates for a 5/8 inch meter. The $45 power figure is the owner's, not a modelled number.
-      No figure here is a quote or an offer.
+      HOA dues are not quoted yet and sit outside both totals. No figure here is a quote or an offer.
     </p>
     </details>
 </section>
@@ -802,6 +806,8 @@
       document.getElementById("c-water").textContent = money(wtr);
       document.getElementById("c-pow-grid").textContent = money(gridPow);
       document.getElementById("c-pow-here").textContent = money(herePow);
+      var hoaEl = document.getElementById("c-hoa");
+      if(hoaEl){ hoaEl.textContent = C.hoa ? money(C.hoa) : "to confirm"; }
       var geoEl = document.getElementById("c-geo");
       if(geoEl){ geoEl.textContent = money(geo); }
       document.getElementById("c-total-grid").textContent = money(baseCost + gridPow);
