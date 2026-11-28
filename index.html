@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="qbYbOdL8KuyWPqBQT6bu0IYDeQdfeub6ohAIQmOKR4Aug6wZ_XLtTipSMNOGPyzhSUdCDgWk6kWGju5SmeaOSA" />
+<meta name="csrf-token" content="Tws0XS3-0cirNbs2GbKqc5R8bFVQAtU3LJ-wvi8116Q-6t0JxDCNZ3kFUifMFTqPWzEc-ERNncvKrTqL_tKHPg" />
 <title>16513 Moonlit Path, Manor TX | Whisper Valley</title>
 <meta name="description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="16513 Moonlit Path, Manor TX | Whisper Valley">
 <meta name="twitter:description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta name="twitter:image" content="http://192.168.1.66:3005/og.png">
-<link rel="stylesheet" href="assets/tailwind-d2e0b006.css" />
+<link rel="stylesheet" href="assets/tailwind-79932519.css" />
 <link rel="stylesheet" href="assets/listing-3665a7ec.css" />
 </head>
 <body>
@@ -1054,9 +1054,9 @@
     });
     gb.scrollTop = gb.scrollHeight;
   }
-  renderGb(seed);
+  if (gb) { renderGb(seed); }
   var form = document.getElementById('gbform');
-  form.addEventListener('submit', function(e){
+  if (form) form.addEventListener('submit', function(e){
     e.preventDefault();
     var input = document.getElementById('gbinput');
     var v = input.value.trim();
