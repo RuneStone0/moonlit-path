@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="6CACQ6NHEqPDA9TvS5TNEUzE6g_vMnBvj4fikX0m0I3ujueYGHgjLWIa2-thUaHMfGxo-eXsJSVbaUzoEbNQuQ" />
+<meta name="csrf-token" content="mYmA_0EB-BETlin-r4AwHkHHMeQg-VIb_PG1KI3i1ILjDsOoI_bH-Vpko0-q86VSCeGxEjjh78mwNaQWC8xkKw" />
 <title>16513 Moonlit Path, Manor TX | Whisper Valley</title>
 <meta name="description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta name="twitter:image" content="https://runestone0.github.io/moonlit-path/og.png">
 <link rel="stylesheet" href="assets/tailwind-f617f36b.css" />
-<link rel="stylesheet" href="assets/listing-811a71a1.css" />
+<link rel="stylesheet" href="assets/listing-e476affb.css" />
 </head>
 <body>
 
@@ -751,8 +751,10 @@
           <!-- connectors -->
           <path id="en-l-solar" class="en-line" d="M250 190 L250 232 L196 232 L196 300"/>
           <path id="en-l-batt"  class="en-line" d="M196 300 L196 316"/>
-          <path id="en-l-grid"  class="en-line" d="M196 232 L470 232 L470 300"/>
-          <path id="en-l-ev" class="en-cable" d="M196 344 L196 412 Q196 420 208 420 L318 420 Q328 420 328 414"/>
+          <path id="en-l-grid"  class="en-line" d="M520 300 L520 232 L196 232"/>
+          <path id="en-arrow-in"  class="en-arrow" d="M214 227 L205 232 L214 237" opacity="0"/>
+          <path id="en-arrow-out" class="en-arrow" d="M292 227 L301 232 L292 237" opacity="0"/>
+          <path id="en-l-ev" class="en-cable" d="M196 344 L196 412 Q196 420 208 420 L284 420 Q294 420 294 414"/>
           <!-- powerwall -->
           <g id="en-batt">
             <rect x="166" y="300" width="60" height="44" rx="3" fill="#e8e3d6" stroke="#c8a664" stroke-width="1.2"/>
@@ -763,7 +765,7 @@
             <stop offset="0" stop-color="#c8a664"/><stop offset="1" stop-color="#c8a664" stop-opacity="0.15"/></linearGradient></defs>
 
           <!-- car, charged through the Powerwall -->
-          <g id="en-car" class="en-car">
+          <g id="en-car" class="en-car" transform="translate(-34,0)">
             <path d="M300 447 L560 447" stroke="#2b4238" stroke-width="1" opacity="0.55"/>
             <path d="M330 432 L330 410 Q330 398 346 394 L376 388 Q396 372 424 371 L462 371 Q484 372 492 392 L498 404 Q502 412 502 424 L502 432 Z"
                   fill="#16241d" stroke="#3a5147" stroke-width="1.2"/>
@@ -778,9 +780,9 @@
           </g>
           <!-- grid -->
           <g id="en-gridpole">
-            <path d="M470 344 L470 296" stroke="#3a5147" stroke-width="3"/>
-            <path d="M452 304 L488 304" stroke="#3a5147" stroke-width="2.5"/>
-            <path d="M456 314 L484 314" stroke="#3a5147" stroke-width="2"/>
+            <path d="M520 344 L520 296" stroke="#3a5147" stroke-width="3"/>
+            <path d="M502 304 L538 304" stroke="#3a5147" stroke-width="2.5"/>
+            <path d="M506 314 L534 314" stroke="#3a5147" stroke-width="2"/>
           </g>
           <!-- sun track -->
           <path d="M96 198 Q263 -18 430 198" fill="none" stroke="#c8a664" stroke-opacity="0.2" stroke-dasharray="3 7"/>
@@ -1349,6 +1351,8 @@
       var gl = document.getElementById('en-l-grid');
       gl.classList.toggle('flow', Math.abs(r.g) > 0.05);
       gl.classList.toggle('rev', r.g < -0.05);
+      var arrowIn = document.getElementById('en-arrow-in'), arrowOut = document.getElementById('en-arrow-out');
+      if(arrowIn){ arrowIn.setAttribute('opacity', r.g > 0.05 ? '1' : '0'); arrowOut.setAttribute('opacity', r.g < -0.05 ? '1' : '0'); }
 
       var evKW = 0;
       if(EV && h >= 0.5 && h < 4.5) evKW = 1.3;
