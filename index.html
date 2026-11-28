@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="cDNMWpAH910bmvATdgqCGD5UAGuX8cWhN-QS4cW1YiJ18e8AdM_8mKF0IgpIHdJbiRW9Ypbl4c1UEZKzsB6FJw" />
+<meta name="csrf-token" content="2yrnLQPUUIZ3iVEwtIHGtTbfe1a9hWOScWn59UsOaTdbwexHvFxJE-He0to0c9MjycrnkvpoJW24PnOaIUa4SA" />
 <title>16513 Moonlit Path, Manor TX | Whisper Valley</title>
 <meta name="description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta name="twitter:image" content="https://runestone0.github.io/moonlit-path/og.png">
 <link rel="stylesheet" href="assets/tailwind-f617f36b.css" />
-<link rel="stylesheet" href="assets/listing-4ef95994.css" />
+<link rel="stylesheet" href="assets/listing-a803114a.css" />
 </head>
 <body>
 
@@ -718,7 +718,7 @@
 
     <div class="en-grid">
       <div class="en-stage">
-        <svg class="en-svg" viewBox="0 0 560 400" aria-hidden="true">
+        <svg class="en-svg" viewBox="0 0 560 480" aria-hidden="true">
           <defs>
             <linearGradient id="enWall" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#152621"/><stop offset="1" stop-color="#0b1512"/>
@@ -748,6 +748,7 @@
           <path id="en-l-solar" class="en-line" d="M250 190 L250 232 L196 232 L196 300"/>
           <path id="en-l-batt"  class="en-line" d="M196 300 L196 316"/>
           <path id="en-l-grid"  class="en-line" d="M196 232 L470 232 L470 300"/>
+          <path id="en-l-ev" class="en-cable" d="M196 344 L196 412 Q196 420 208 420 L318 420 Q328 420 328 414"/>
           <!-- powerwall -->
           <g id="en-batt">
             <rect x="166" y="300" width="60" height="44" rx="3" fill="#e8e3d6" stroke="#c8a664" stroke-width="1.2"/>
@@ -756,6 +757,21 @@
           </g>
           <defs><linearGradient id="enBattFill" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0" stop-color="#c8a664"/><stop offset="1" stop-color="#c8a664" stop-opacity="0.15"/></linearGradient></defs>
+
+          <!-- car, charged through the Powerwall -->
+          <g id="en-car" class="en-car">
+            <path d="M300 447 L560 447" stroke="#2b4238" stroke-width="1" opacity="0.55"/>
+            <path d="M330 432 L330 410 Q330 398 346 394 L376 388 Q396 372 424 371 L462 371 Q484 372 492 392 L498 404 Q502 412 502 424 L502 432 Z"
+                  fill="#16241d" stroke="#3a5147" stroke-width="1.2"/>
+            <path d="M384 388 L396 378 L452 378 L462 388 Z" fill="#0b1512" stroke="#3a5147" stroke-width="0.8"/>
+            <circle cx="358" cy="434" r="13" fill="#0b1512" stroke="#3a5147" stroke-width="1.2"/>
+            <circle cx="472" cy="434" r="13" fill="#0b1512" stroke="#3a5147" stroke-width="1.2"/>
+            <circle cx="358" cy="434" r="4.6" fill="#3a5147"/>
+            <circle cx="472" cy="434" r="4.6" fill="#3a5147"/>
+            <rect id="en-port" x="328" y="414" width="5" height="9" rx="1.5" fill="#c8a664" opacity="0.25"/>
+            <path id="en-bolt" d="M344 386 L334 402 L343 402 L336 417 L352 398 L343 398 Z"
+                  fill="#e8c37a" opacity="0"/>
+          </g>
           <!-- grid -->
           <g id="en-gridpole">
             <path d="M470 344 L470 296" stroke="#3a5147" stroke-width="3"/>
@@ -772,6 +788,7 @@
         <div class="en-tag t-solar"><b id="en-solar-v">–</b><span>Solar</span></div>
         <div class="en-tag t-home"><b id="en-home-v">–</b><span>Home</span></div>
         <div class="en-tag t-batt"><b id="en-batt-v">–</b><span id="en-batt-s">Powerwall</span></div>
+        <div class="en-tag t-ev"><b id="en-ev-v">–</b><span id="en-ev-s">EV</span></div>
         <div class="en-tag t-grid"><b id="en-grid-v">–</b><span id="en-grid-s">Grid</span></div>
       </div>
 
@@ -800,7 +817,7 @@
             <button class="en-play" id="en-play" aria-pressed="false">Play the day</button>
           </div>
         </div>
-        <p class="en-note">A model, not a meter reading. Solar shape from a 6.08 kW array, 13.5 kWh battery, Bluebonnet's published rate and the owner's 45 dollars a month. Your numbers will differ.</p>
+        <p class="en-note">A model, not a meter reading. Solar shape from a 6.08 kW array, 13.5 kWh battery, Bluebonnet's published rate and the owner's 45 dollars a month. Your numbers will differ. The car draws 1.3 kW overnight on the model, topping up from the Powerwall.</p>
       </div>
     </div>
 </section>
@@ -1328,6 +1345,16 @@
       var gl = document.getElementById('en-l-grid');
       gl.classList.toggle('flow', Math.abs(r.g) > 0.05);
       gl.classList.toggle('rev', r.g < -0.05);
+
+      var evKW = 0;
+      if(EV && h >= 0.5 && h < 4.5) evKW = 1.3;
+      var evV = document.getElementById('en-ev-v'), evS = document.getElementById('en-ev-s');
+      if(evV){
+        evV.textContent = EV ? kw(evKW) : 'off';
+        evS.textContent = !EV ? 'EV off' : (evKW > 0 ? 'Charging from Powerwall' : 'Parked, not charging');
+        document.getElementById('en-l-ev').classList.toggle('flow', evKW > 0);
+        document.getElementById('en-car').classList.toggle('charging', evKW > 0);
+      }
 
       var sun = document.getElementById('en-sun');
       if(r.s > 0.02){
