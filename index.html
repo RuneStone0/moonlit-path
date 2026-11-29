@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-param" content="authenticity_token" />
-<meta name="csrf-token" content="n8_dD1cVR42jcnJC8Q2ROSbb4HgWDwNL6QmEH2Sl_JSE8V9KeVyfHW4qRKQ5KFhdv5yjkIdUmxgX3_jvEa_ASg" />
+<meta name="csrf-token" content="g_cY7CdgoeIkSkoWUqOwR4AlCNv6bEfIZpVDdVqSF0UrTbqne2vZmMBS0nuEBkB4fLHx8NoejBVb9cdkTm1AQg" />
 <title>16513 Moonlit Path, Manor TX | Whisper Valley</title>
 <meta name="description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta property="og:type" content="website">
@@ -16,8 +16,8 @@
 <meta name="twitter:title" content="16513 Moonlit Path, Manor TX | Whisper Valley">
 <meta name="twitter:description" content="16513 Moonlit Path Manor, TX, 78653. Corner lot at the quiet edge of Whisper Valley: a small playground next door, open field to the west, and a sunset with nothing in front of it. 2,150 square feet of gross living area per the builder&#39;s plan sheet, built 2020, with the community geothermal loop and rooftop solar.">
 <meta name="twitter:image" content="https://runestone0.github.io/moonlit-path/og.png">
-<link rel="stylesheet" href="assets/tailwind-f617f36b.css" />
-<link rel="stylesheet" href="assets/listing-e476affb.css" />
+<link rel="stylesheet" href="assets/tailwind-58cd5100.css" />
+<link rel="stylesheet" href="assets/listing-d587527d.css" />
 </head>
 <body>
 
@@ -469,12 +469,9 @@
       </span>
     </div>
     <div class="am-cap"><b class="am-cap-name">Highlights</b> <span class="am-cap-count"></span></div>
-    <div class="am-key">
-      <span><i class="am-dot"></i>You are here</span>
-      <span><i class="am-ring-key" style="width:10px"></i>15 minutes, about 5.3 mi</span><span><i class="am-ring-key" style="width:10px"></i>30 minutes, about 15.1 mi</span><span><i class="am-ring-key" style="width:10px"></i>60 minutes, about 34.3 mi</span>
-      <span>Beyond that, the rest of Texas</span>
-    </div>
   </div>
+
+  <p class="am-note">Rings at 15, 30 and 60 minutes' drive, averaged across directions. Beyond the outer ring, the rest of Texas.</p>
 
   <aside class="am-menu">
     <ol class="am-list">
@@ -593,11 +590,16 @@
         c.setAttribute("cx", home.x); c.setAttribute("cy", home.y); c.setAttribute("r", rad);
         c.setAttribute("class", "am-ring" + (i === 0 ? " inner" : ""));
         g.appendChild(c);
-        var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        t.setAttribute("x", home.x + 8); t.setAttribute("y", home.y - rad - 10);
-        t.setAttribute("class", "am-ring-t");
-        t.textContent = r.minutes + " min";
-        g.appendChild(t);
+        // only the outer band carries a label; the inner two would land in the pins
+        if (i === DATA.rings.length - 1) {
+          var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          var ang = Math.PI * 0.25;
+          t.setAttribute("x", home.x + Math.cos(ang) * rad + 6);
+          t.setAttribute("y", home.y - Math.sin(ang) * rad - 6);
+          t.setAttribute("class", "am-ring-t");
+          t.textContent = r.minutes + " min";
+          g.appendChild(t);
+        }
       });
 
       var dot = document.createElement("div");
